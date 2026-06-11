@@ -1,0 +1,42 @@
+===================================================
+ MatchDay Live - Setup & Run Guide
+===================================================
+
+MatchDay Live is a premium, interactive live football match center and streaming center mockup. It features live statistics updates, a real-time 2D tactical radar pitch, interactive fan polls, simulated live fan chat, and match events timeline.
+
+---------------------------------------------------
+ 1. How to Run the Application
+---------------------------------------------------
+Since the application is built using standard frontend technologies (HTML5, CSS3, and Vanilla JavaScript), there are no complex build steps or dependencies to install.
+
+Option A: Open Directly (Easiest)
+Simply double-click the `index.html` file in your file explorer to open it in any modern web browser (Chrome, Edge, Firefox, Safari).
+
+Option B: Use a Local Server (Recommended)
+Running through a local web server is recommended for the best experience.
+* If you have VS Code: Install the "Live Server" extension, open the project folder, and click "Go Live" at the bottom right.
+* If you have Node.js installed:
+  Run `npx serve` in the project directory.
+* If you have Python installed:
+  Run `python -m http.server` in the project directory.
+
+---------------------------------------------------
+ 2. Project File Structure
+---------------------------------------------------
+* index.html      - The main page layout containing the stream container, tabs, chat sidebar, and match switcher.
+* styles.css      - Custom styling, styling tokens, responsive layouts, glassmorphism, and dark theme variables.
+* app.js          - App state, mock match database, live commentary generator, chat simulators, and 2D pitch animations.
+* push_to_git.bat - Windows Batch script to quickly push your files to GitHub.
+
+---------------------------------------------------
+ 3. Push to GitHub
+---------------------------------------------------
+To publish your code to your GitHub repository:
+1. Double-click the `push_to_git.bat` file.
+2. The script will automatically:
+   - Initialize a local Git repository.
+   - Set the remote origin to https://github.com/iwualasixtus22/20221336792.git
+   - Stage all project files.
+   - Commit the changes as "Initial commit: MatchDay Live web application".
+   - Attempt to push to the main branch.
+3. You may be prompted to log in to GitHub in your browser if you haven't authenticated.

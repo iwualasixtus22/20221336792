@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MatchDay Live - Premium Live Football Streaming & Match Center</title>
+  <!-- Google Fonts & Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header Navbar -->
+    <header>
+      <div class="logo-section">
+        <div class="logo-icon">
+          <i class="fa-solid fa-circle-play"></i>
+        </div>
+        <span class="logo-text">MatchDay Live</span>
+      </div>
+      
+      <div class="live-ticker" id="global-live-ticker">
+        <span class="live-dot"></span>
+        <span id="live-ticker-text">1 LIVE MATCH NOW</span>
+      </div>
+
+      <nav class="user-nav">
+        <span class="nav-link active"><i class="fa-solid fa-tv"></i> Live Center</span>
+        <span class="nav-link"><i class="fa-solid fa-calendar-days"></i> Schedule</span>
+        <span class="nav-link"><i class="fa-solid fa-ranking-star"></i> Standings</span>
+        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=80&auto=format&fit=crop&q=80" alt="User Avatar" class="avatar" id="user-profile-avatar">
+      </nav>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="main-layout">
+      <!-- Left Streaming Section -->
+      <section class="stream-section">
+        <!-- Interactive Simulated Video Player -->
+        <div class="video-player-container" id="match-video-container">
+          <!-- Video element (loads royalty free clip or beautiful loop, controllable by JS) -->
+          <video class="video-element" id="live-video-player" playsinline muted autoplay loop>
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-playing-football-or-soccer-on-the-field-31782-large.mp4" type="video/mp4">
+            Your browser does not support HTML5 video.
+          </video>
+          
+          <!-- Stream overlay interface -->
+          <div class="stream-overlay" id="player-stream-overlay">
+            <div class="overlay-top">
+              <div class="match-info-badge">
+                <span class="team-short-badge" id="player-home-team">LIV</span>
+                <span class="team-score-badge" id="player-live-score">0 - 0</span>
+                <span class="team-short-badge" id="player-away-team">MUN</span>
+              </div>
+              <div class="stream-timer" id="player-match-timer">12:45</div>
+              <div class="spectator-count">
+                <i class="fa-solid fa-eye"></i>
+                <span id="spectators-value">142,850 watching</span>
+              </div>
+            </div>
+            
+            <div class="overlay-bottom">
+              <!-- Progress bar (since it is live, it represents full buffer) -->
+              <div class="stream-progress-bar" id="player-progress-bar">
+                <div class="stream-progress-fill"></div>
+              </div>
+              
+              <!-- Video controls -->
+              <div class="overlay-controls">
+                <div class="controls-left">
+                  <button class="player-btn" id="btn-play-pause" title="Play/Pause">
+                    <i class="fa-solid fa-pause"></i>
+                  </button>
+                  <button class="player-btn" id="btn-mute" title="Mute/Unmute">
+                    <i class="fa-solid fa-volume-xmark"></i>
+                  </button>
+                  <span class="nav-link" style="color:#fff; font-size:0.75rem; font-weight:700;" id="stream-source-label">Source: Main Feed</span>
+                </div>
+                
+                <div class="controls-right">
+                  <select class="stream-quality-select" id="select-quality">
+                    <option value="1080p">1080p60 Live</option>
+                    <option value="720p">720p60 Live</option>
+                    <option value="480p">480p Live</option>
+                  </select>
+                  <button class="player-btn" id="btn-toggle-fullscreen" title="Fullscreen">
+                    <i class="fa-solid fa-expand"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dashboard Tabs Section -->
+        <div class="match-tabs-container">
+          <div class="tabs-header">
+            <button class="tab-btn active" data-tab="tab-tracker">
+              <i class="fa-solid fa-crosshairs"></i> Tactical Tracker
+            </button>
+            <button class="tab-btn" data-tab="tab-stats">
+              <i class="fa-solid fa-chart-simple"></i> Match Stats
+            </button>
+            <button class="tab-btn" data-tab="tab-lineups">
+              <i class="fa-solid fa-people-group"></i> Lineups
+            </button>
+            <button class="tab-btn" data-tab="tab-timeline">
+              <i class="fa-solid fa-clock-rotate-left"></i> Match Events
+            </button>
+            <button class="tab-btn" data-tab="tab-polls">
+              <i class="fa-solid fa-square-poll-vertical"></i> Fan Polls
+            </button>
+          </div>
+
+          <div class="tabs-content">
+            <!-- Tactical Tracker Content -->
+            <div class="tab-pane active" id="tab-tracker">
+              <div class="pitch-container">
+                <!-- Football Pitch -->
+                <div class="tactical-pitch" id="tactical-football-pitch">
+                  <div class="pitch-center-circle"></div>
+                  <div class="pitch-penalty-area-left"></div>
+                  <div class="pitch-penalty-area-right"></div>
+                  <div class="pitch-goal-left"></div>
+                  <div class="pitch-goal-right"></div>
+                  
+                  <!-- Match ball -->
+                  <div class="pitch-ball" id="match-tracker-ball" style="top: 50%; left: 50%;"></div>
+                  
+                  <!-- Home Team players (circles) -->
+                  <div class="pitch-player team-home" id="player-h1" style="top: 50%; left: 10%;">1</div>
+                  <div class="pitch-player team-home" id="player-h2" style="top: 25%; left: 35%;">4</div>
+                  <div class="pitch-player team-home" id="player-h3" style="top: 75%; left: 35%;">3</div>
+                  <div class="pitch-player team-home" id="player-h4" style="top: 50%; left: 42%;">8</div>
+                  <div class="pitch-player team-home" id="player-h5" style="top: 35%; left: 48%;">10</div>
+                  
+                  <!-- Away Team players (circles) -->
+                  <div class="pitch-player team-away" id="player-a1" style="top: 50%; left: 90%;">1</div>
+                  <div class="pitch-player team-away" id="player-a2" style="top: 25%; left: 65%;">5</div>
+                  <div class="pitch-player team-away" id="player-a3" style="top: 75%; left: 65%;">6</div>
+                  <div class="pitch-player team-away" id="player-a4" style="top: 50%; left: 58%;">17</div>
+                  <div class="pitch-player team-away" id="player-a5" style="top: 65%; left: 52%;">9</div>
+                </div>
+                
+                <!-- Match Tracker Events Side Log -->
+                <div class="tracker-sidebar">
+                  <h3 class="tracker-title">Tactical Commentary</h3>
+                  <ul class="radar-log" id="radar-live-log">
+                    <li class="radar-log-item"><span class="radar-log-time">0'</span>Match kicked off. Welcome to the live feed!</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stats Content -->
+            <div class="tab-pane" id="tab-stats">
+              <div class="stats-grid" id="match-stats-grid">
+                <!-- Dynamic bars filled by JS -->
+                <div class="stat-item">
+                  <div class="stat-labels">
+                    <span class="stat-value-home" id="stat-possession-home">50%</span>
+                    <span class="stat-name">Possession</span>
+                    <span class="stat-value-away" id="stat-possession-away">50%</span>
+                  </div>
+                  <div class="stat-bar-container">
+                    <div class="stat-bar-home" id="bar-possession-home" style="width: 50%;"></div>
+                    <div class="stat-bar-away" id="bar-possession-away" style="width: 50%;"></div>
+                  </div>
+                </div>
+
+                <div class="stat-item">
+                  <div class="stat-labels">
+                    <span class="stat-value-home" id="stat-shots-home">0</span>
+                    <span class="stat-name">Shots on Target</span>
+                    <span class="stat-value-away" id="stat-shots-away">0</span>
+                  </div>
+                  <div class="stat-bar-container">
+                    <div class="stat-bar-home" id="bar-shots-home" style="width: 0%;"></div>
+                    <div class="stat-bar-away" id="bar-shots-away" style="width: 0%;"></div>
+                  </div>
+                </div>
+
+                <div class="stat-item">
+                  <div class="stat-labels">
+                    <span class="stat-value-home" id="stat-fouls-home">0</span>
+                    <span class="stat-name">Fouls Committed</span>
+                    <span class="stat-value-away" id="stat-fouls-away">0</span>
+                  </div>
+                  <div class="stat-bar-container">
+                    <div class="stat-bar-home" id="bar-fouls-home" style="width: 0%;"></div>
+                    <div class="stat-bar-away" id="bar-fouls-away" style="width: 0%;"></div>
+                  </div>
+                </div>
+
+                <div class="stat-item">
+                  <div class="stat-labels">
+                    <span class="stat-value-home" id="stat-yellow-home">0</span>
+                    <span class="stat-name">Yellow Cards</span>
+                    <span class="stat-value-away" id="stat-yellow-away">0</span>
+                  </div>
+                  <div class="stat-bar-container">
+                    <div class="stat-bar-home" id="bar-yellow-home" style="width: 0%;"></div>
+                    <div class="stat-bar-away" id="bar-yellow-away" style="width: 0%;"></div>
+                  </div>
+                </div>
+
+                <div class="stat-item">
+                  <div class="stat-labels">
+                    <span class="stat-value-home" id="stat-red-home">0</span>
+                    <span class="stat-name">Red Cards</span>
+                    <span class="stat-value-away" id="stat-red-away">0</span>
+                  </div>
+                  <div class="stat-bar-container">
+                    <div class="stat-bar-home" id="bar-red-home" style="width: 0%;"></div>
+                    <div class="stat-bar-away" id="bar-red-away" style="width: 0%;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Lineups Content -->
+            <div class="tab-pane" id="tab-lineups">
+              <div class="lineup-grid">
+                <!-- Home Lineup -->
+                <div class="team-lineup-card">
+                  <h3 class="lineup-team-title" id="lineup-home-title">Liverpool FC</h3>
+                  <div class="lineup-team-formation" id="lineup-home-formation">Formation: 4-3-3</div>
+                  <div class="player-list" id="lineup-home-list">
+                    <!-- Injected by JS -->
+                  </div>
+                </div>
+
+                <!-- Away Lineup -->
+                <div class="team-lineup-card">
+                  <h3 class="lineup-team-title" id="lineup-away-title">Manchester United</h3>
+                  <div class="lineup-team-formation" id="lineup-away-formation">Formation: 4-2-3-1</div>
+                  <div class="player-list" id="lineup-away-list">
+                    <!-- Injected by JS -->
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Timeline Content -->
+            <div class="tab-pane" id="tab-timeline">
+              <div class="timeline-list" id="match-timeline-feed">
+                <!-- Milestones will build from bottom to top or chronologically -->
+                <div class="timeline-item">
+                  <div class="timeline-marker"></div>
+                  <span class="timeline-time">0'</span>
+                  <div class="timeline-content">
+                    <span class="timeline-title">Match Kick-off</span>
+                    <span class="timeline-desc">The referee blows the whistle and the first half begins.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Fan Polls Content -->
+            <div class="tab-pane" id="tab-polls">
+              <div class="polls-grid" id="fan-polls-container">
+                <!-- Interactive Fan Polls injected by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Sidebar (Chat + Match center list) -->
+      <aside class="sidebar">
+        <!-- Live Chat Section -->
+        <div class="sidebar-section chat-section">
+          <div class="sidebar-header">
+            <h3 class="sidebar-title"><i class="fa-solid fa-comments"></i> Live Chat</h3>
+            <span class="spectator-count" style="padding:0; background:none; border:none; font-size:0.75rem;"><i class="fa-solid fa-circle" style="color:var(--color-primary); font-size:8px; animation:blink 1.5s infinite;"></i> Active</span>
+          </div>
+          
+          <!-- Message Container -->
+          <div class="chat-messages" id="live-chat-messages">
+            <!-- Simulated chat messages -->
+          </div>
+          
+          <!-- Send input form -->
+          <div class="chat-input-area">
+            <form class="chat-form" id="chat-send-form">
+              <input type="text" placeholder="Send a message to live crowd..." class="chat-input" id="chat-user-input" autocomplete="off" maxlength="150">
+              <button type="submit" class="chat-send-btn" id="btn-chat-send" title="Send message">
+                <i class="fa-solid fa-paper-plane"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Matches Switcher Section -->
+        <div class="sidebar-section matches-section">
+          <div class="sidebar-header">
+            <h3 class="sidebar-title"><i class="fa-solid fa-football"></i> Other Matches</h3>
+          </div>
+          
+          <!-- Scrollable match list -->
+          <div class="matches-list" id="matches-switcher-list">
+            <!-- Populate live and upcoming fixtures from JS -->
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
