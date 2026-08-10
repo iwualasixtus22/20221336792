@@ -145,14 +145,13 @@
           <i class="fa-solid fa-ad"></i> Ad
         </div>
 
-        <!-- LIVE SCORES SECTION -->
+        <!-- LIVE SCORES SECTION (ScoreBat Widget) -->
         <div class="sidebar-section matches-section" style="border-bottom: 1px solid var(--border-color);">
           <div class="sidebar-header">
-            <h3 class="sidebar-title"><i class="fa-solid fa-satellite-dish"></i> Live Scores Today</h3>
-            <button onclick="fetchRealLiveScores()" style="background:none;border:none;color:var(--color-primary);cursor:pointer;" title="Refresh"><i class="fa-solid fa-rotate-right"></i></button>
+            <h3 class="sidebar-title"><i class="fa-solid fa-satellite-dish"></i> Live Scores</h3>
           </div>
-          <div class="matches-list" id="live-scores-list">
-            <div style="padding:15px; color:#aaa; font-size:0.85rem;">Loading live scores...</div>
+          <div style="height: 450px; overflow: hidden; background: #000;">
+            <iframe src="https://www.scorebat.com/embed/livescore/" frameborder="0" width="100%" height="100%" allowfullscreen allow="autoplay; fullscreen" style="width:100%;height:100%;overflow:hidden;display:block;"></iframe>
           </div>
         </div>
 
