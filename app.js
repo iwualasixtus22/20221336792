@@ -7,6 +7,11 @@ function dismissWelcome() {
   if (modal) modal.classList.add("hidden");
 }
 
+function showWelcome() {
+  const modal = document.getElementById("welcome-modal");
+  if (modal) modal.classList.remove("hidden");
+}
+
 const SEARCH_API = "https://www.thesportsdb.com/api/v1/json/3/searchevents.php?e=";
 const LEAGUE_EVENTS_API = "https://www.thesportsdb.com/api/v1/json/3/eventsnextleague.php?id=";
 const LEAGUE_LAST_API = "https://www.thesportsdb.com/api/v1/json/3/eventspastleague.php?id=";

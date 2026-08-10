@@ -70,7 +70,7 @@
 </head>
 <body>
   <!-- Welcome Modal -->
-  <div id="welcome-modal" class="welcome-modal">
+  <div id="welcome-modal" class="welcome-modal hidden">
     <div class="welcome-content">
       <div class="welcome-icon"><i class="fa-solid fa-trophy"></i></div>
       <h2>Welcome to Live Match <span class="highlight">Sixtus</span>!</h2>
@@ -96,6 +96,7 @@
       <nav class="user-nav">
         <span class="nav-link active"><i class="fa-solid fa-tv"></i> Live Center</span>
         <span class="nav-link"><i class="fa-solid fa-clock-rotate-left"></i> Archives</span>
+        <span class="nav-link" onclick="showWelcome()" style="color: var(--color-primary);"><i class="fa-solid fa-hand-sparkles"></i> Welcome</span>
       </nav>
     </header>
 
